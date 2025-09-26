@@ -1,0 +1,87 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/entities/idiom.dart';
+import '../pages/idiom_detail_page.dart';
+
+class IdiomCard extends ConsumerWidget {
+  final Idiom idiom;
+  final VoidCallback onFavoriteToggle;
+
+  const IdiomCard({
+    super.key,
+    required this.idiom,
+    required this.onFavoriteToggle,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => IdiomDetailPage(idiomId: idiom.id),
+            ),
+          );
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.05),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Idiom text + meaning
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      idiom.idiom,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18,
+                        color: Colors.green, // nice green shade
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '"${idiom.meaning}"',
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Color(0xFF6C757D), // soft grey
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Bookmark button
+              IconButton(
+                icon: Icon(
+                  idiom.isFavorite ? Icons.bookmark : Icons.bookmark_border,
+                  color: idiom.isFavorite
+                      ?  Colors.green
+                      : Colors.grey.shade600,
+                ),
+                onPressed: onFavoriteToggle,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
