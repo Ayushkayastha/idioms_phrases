@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:idioms_phrases/core/ads/ad_services.dart';
 import 'core/hive/hive_manager.dart';
 import 'features/idioms/presentation/pages/home_page.dart';
 import 'features/idioms/presentation/pages/favorites_page.dart';
@@ -10,6 +12,7 @@ final bottomNavIndexProvider = StateProvider<int>((ref) => 0);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await AdService.initialize();
   await HiveManager.init();
   runApp(const ProviderScope(child: MyApp()));
 }

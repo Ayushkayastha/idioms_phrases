@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:idioms_phrases/core/ads/ad_services.dart';
 import '../providers/idiom_providers.dart';
 import 'idiom_detail_page.dart';
 
@@ -207,6 +208,11 @@ class _HomePageState extends ConsumerState<HomePage> {
           },
         ),
       ),
+      bottomNavigationBar:Container(
+          color: Colors.greenAccent.withOpacity(0.2),
+          child: AdService.bannerAdWidget()
+      ),
+
     );
   }
 }
