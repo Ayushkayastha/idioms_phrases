@@ -22,10 +22,19 @@ class IdiomCard extends ConsumerWidget {
         onTap: () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => IdiomDetailPage(idiomId: idiom.id),
+            PageRouteBuilder(
+              pageBuilder: (context, animation, secondaryAnimation) =>
+                  IdiomDetailPage(idiomId: idiom.id),
+              transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                return FadeTransition(
+                  opacity: animation,
+                  child: child,
+                );
+              },
+              transitionDuration: const Duration(milliseconds: 400),
             ),
           );
+
         },
         child: Container(
           decoration: BoxDecoration(

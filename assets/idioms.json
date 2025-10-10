@@ -4,7 +4,7 @@
         "idiom": "it's a piece of cake",
         "meaning": "Something is very easy or simple to do",
         "use-case": "Describing an easy task",
-        "Example1": "Don\u00e2\u20ac\u2122t worry about the test; it\u00e2\u20ac\u2122s a piece of cake. You\u00e2\u20ac\u2122ll do fine.",
+        "Example1": "Don't worry about the test; it's a piece of cake. You'll do fine.",
         "Example2": "The puzzle was a piece of cake for him.",
         "origin": "From 19th-century cake walks where cakes were prizes for easy tasks"
     },
@@ -13,7 +13,7 @@
         "idiom": "at loggerheads",
         "meaning": "To quarrel or disagree",
         "use-case": "In a dispute",
-        "Example1": "Jithin\u00e2\u20ac\u2122s parents seem to be at loggerheads over something or the other all the time.",
+        "Example1": "Jithin's parents seem to be at loggerheads over something or the other all the time.",
         "Example2": "The two teams are at loggerheads over the contract.",
         "origin": "From loggerhead tools used as weapons in fights"
     },
@@ -164,7 +164,7 @@
     {
         "id": 81,
         "idiom": "doesn't hold water",
-        "meaning": "An idea that doesn\u00e2\u20ac\u2122t make sense",
+        "meaning": "An idea that doesn't make sense",
         "use-case": "Weak argument",
         "Example1": "Your excuse doesn't hold water.",
         "Example2": "The theory doesn't hold water.",
@@ -2326,7 +2326,7 @@
         "idiom": "All ears",
         "meaning": "Fully listening and paying attention.",
         "use-case": "When someone is eager to hear what another person has to say, such as in a conversation or meeting.",
-        "Example1": "Go ahead, I\u00e2\u20ac\u2122m all ears. Tell me what\u00e2\u20ac\u2122s been on your mind.",
+        "Example1": "Go ahead, I'm all ears. Tell me what's been on your mind.",
         "Example2": "When she started sharing her travel stories, the whole room was all ears.",
         "origin": "From the 18th century, emphasizing that one's entire attention (represented by ears) is focused on listening."
     },
@@ -2335,7 +2335,7 @@
         "idiom": "All in the same boat",
         "meaning": "In the same situation or predicament.",
         "use-case": "When a group of people are facing the same challenges, like during an economic downturn.",
-        "Example1": "Everybody on staff got a pay cut \u00e2\u20ac\u201c we\u00e2\u20ac\u2122re all in the same boat.",
+        "Example1": "Everybody on staff got a pay cut , we're all in the same boat.",
         "Example2": "During the storm, all the passengers were all in the same boat, waiting for rescue.",
         "origin": "Derived from the literal situation of people sharing a boat and facing the same risks, dating back to the 16th century."
     },
@@ -2344,7 +2344,7 @@
         "idiom": "Cry over spilled milk",
         "meaning": "To worry or complain about something that has already happened and cannot be changed.",
         "use-case": "When regretting past mistakes that can't be fixed, advising to move on.",
-        "Example1": "Yes, we made a mistake, but there\u00e2\u20ac\u2122s no use crying over spilled milk. Let\u00e2\u20ac\u2122s focus on finding a solution.",
+        "Example1": "Yes, we made a mistake, but there's no use crying over spilled milk. Let's focus on finding a solution.",
         "Example2": "Don't cry over spilled milk; we can buy another carton.",
         "origin": "From the 17th century, based on the literal uselessness of lamenting spilled milk."
     },
@@ -2362,16 +2362,16 @@
         "idiom": "Get the ball rolling",
         "meaning": "To start a process or activity.",
         "use-case": "Initiating a meeting or project.",
-        "Example1": "Let\u00e2\u20ac\u2122s get the ball rolling on this project and assign tasks to the team members.",
+        "Example1": "Let's get the ball rolling on this project and assign tasks to the team members.",
         "Example2": "To get the ball rolling, let's brainstorm ideas.",
         "origin": "From sports like croquet or bowling in the 19th century, meaning to start the game."
     },
     {
         "id": 520,
         "idiom": "Give someone the benefit of the doubt",
-        "meaning": "To believe someone\u00e2\u20ac\u2122s statement or excuse without being too suspicious.",
+        "meaning": "To believe someone's statement or excuse without being too suspicious.",
         "use-case": "When trusting someone's explanation despite lack of proof.",
-        "Example1": "I don\u00e2\u20ac\u2122t have any evidence, but I\u00e2\u20ac\u2122ll give him the benefit of the doubt and trust his explanation.",
+        "Example1": "I don't have any evidence, but I'll give him the benefit of the doubt and trust his explanation.",
         "Example2": "We gave her the benefit of the doubt about being late.",
         "origin": "From legal contexts in the 19th century, where doubt benefits the accused."
     },
@@ -2404,8 +2404,8 @@
     },
     {
         "id": 528,
-        "idiom": "To break someone\u00e2\u20ac\u2122s bubble",
-        "meaning": "To do or say something that proves someone else\u00e2\u20ac\u2122s beliefs are not true.",
+        "idiom": "To break someone's bubble",
+        "meaning": "To do or say something that proves someone else's beliefs are not true.",
         "use-case": "Dispelling someone's illusion.",
         "Example1": "Glint just broke my bubble when he said that he was a part of it.",
         "Example2": "I hate to break your bubble, but that's not how it works.",
@@ -2434,7 +2434,7 @@
         "idiom": "To be at loggerheads with someone",
         "meaning": "To quarrel or disagree.",
         "use-case": "When two parties are in constant conflict.",
-        "Example1": "Jithin\u00e2\u20ac\u2122s parents seem to be at loggerheads over something or the other all the time.",
+        "Example1": "Jithin's parents seem to be at loggerheads over something or the other all the time.",
         "Example2": "The two departments are at loggerheads over the budget.",
         "origin": "From the 17th century, 'loggerhead' was a tool or weapon, meaning to be in a heated dispute."
     },
@@ -2449,7 +2449,7 @@
     },
     {
         "id": 536,
-        "idiom": "Steal someone\u00e2\u20ac\u2122s thunder",
+        "idiom": "Steal someone's thunder",
         "meaning": "Directing the attention and doing something to gain praise and preventing another person from gaining praise.",
         "use-case": "Taking credit for someone's idea.",
         "Example1": "Monica claimed that Rachel tried to steal her thunder.",
@@ -2503,7 +2503,7 @@
     },
     {
         "id": 547,
-        "idiom": "Let one\u00e2\u20ac\u2122s hair down",
+        "idiom": "Let one's hair down",
         "meaning": "To relax or behave in an uninhibited manner.",
         "use-case": "Unwinding after work.",
         "Example1": "After the meeting, let's let our hair down and have fun.",
@@ -2512,7 +2512,7 @@
     },
     {
         "id": 548,
-        "idiom": "Pull someone\u00e2\u20ac\u2122s leg",
+        "idiom": "Pull someone's leg",
         "meaning": "To trick or fool someone.",
         "use-case": "Joking with someone.",
         "Example1": "Are you pulling my leg? That can't be true.",
@@ -2521,16 +2521,16 @@
     },
     {
         "id": 549,
-        "idiom": "Straight from the horse\u00e2\u20ac\u2122s mouth",
+        "idiom": "Straight from the horse's mouth",
         "meaning": "From the highest authority or trusted source.",
         "use-case": "Getting reliable information directly.",
-        "Example1": "I heard it straight from the horse\u00e2\u20ac\u2122s mouth that the deal is off.",
-        "Example2": "The news came straight from the horse\u00e2\u20ac\u2122s mouth.",
+        "Example1": "I heard it straight from the horse's mouth that the deal is off.",
+        "Example2": "The news came straight from the horse's mouth.",
         "origin": "From horse racing in the 20th century, where tips from the horse (impossibly direct) are best."
     },
     {
         "id": 550,
-        "idiom": "Bust one\u00e2\u20ac\u2122s balls",
+        "idiom": "Bust one's balls",
         "meaning": "A slang term referring to working hard or being punished.",
         "use-case": "Describing intense effort or harassment.",
         "Example1": "The boss is busting my balls to finish the report.",
@@ -2539,11 +2539,11 @@
     },
     {
         "id": 551,
-        "idiom": "Bee\u00e2\u20ac\u2122s knees",
+        "idiom": "Bee's knees",
         "meaning": "Excellence or perfection.",
         "use-case": "Praising something outstanding.",
-        "Example1": "That new phone is the bee\u00e2\u20ac\u2122s knees.",
-        "Example2": "Her cooking is the bee\u00e2\u20ac\u2122s knees.",
+        "Example1": "That new phone is the bee's knees.",
+        "Example2": "Her cooking is the bee's knees.",
         "origin": "From 1920s American slang, part of nonsense phrases like 'cat's pajamas'."
     },
     {
@@ -2629,19 +2629,19 @@
     },
     {
         "id": 566,
-        "idiom": "Hit by Cupid\u00e2\u20ac\u2122s arrow",
+        "idiom": "Hit by Cupid's arrow",
         "meaning": "To fall in love quickly.",
         "use-case": "Sudden romantic attraction.",
-        "Example1": "Pete was hit by Cupid\u00e2\u20ac\u2122s arrow when he saw Cynthia.",
-        "Example2": "I was hit by Cupid\u00e2\u20ac\u2122s arrow at first sight.",
+        "Example1": "Pete was hit by Cupid's arrow when he saw Cynthia.",
+        "Example2": "I was hit by Cupid's arrow at first sight.",
         "origin": "From Roman mythology, where Cupid shoots arrows to cause love."
     },
     {
         "id": 567,
         "idiom": "Love is blind",
-        "meaning": "You don\u00e2\u20ac\u2122t notice everything when you\u00e2\u20ac\u2122re in love.",
+        "meaning": "You don't notice everything when you're in love.",
         "use-case": "Overlooking flaws in a partner.",
-        "Example1": "I know my boyfriend isn\u00e2\u20ac\u2122t perfect, but love is blind.",
+        "Example1": "I know my boyfriend isn't perfect, but love is blind.",
         "Example2": "Love is blind to his bad habits.",
         "origin": "From Shakespeare's 'The Merchant of Venice' in the 16th century."
     },
@@ -2657,9 +2657,9 @@
     {
         "id": 569,
         "idiom": "My better half",
-        "meaning": "The person you\u00e2\u20ac\u2122re in a relationship with.",
+        "meaning": "The person you're in a relationship with.",
         "use-case": "Referring to a spouse affectionately.",
-        "Example1": "I\u00e2\u20ac\u2122d like you to meet my better half, Olivia.",
+        "Example1": "I'd like you to meet my better half, Olivia.",
         "Example2": "My better half is waiting at home.",
         "origin": "From the 16th century, based on the idea that a spouse completes one."
     },
@@ -2668,7 +2668,7 @@
         "idiom": "Old flame",
         "meaning": "A person you used to date.",
         "use-case": "Mentioning a past romantic interest.",
-        "Example1": "Hannah is my old flame, but now I\u00e2\u20ac\u2122m dating Zoe.",
+        "Example1": "Hannah is my old flame, but now I'm dating Zoe.",
         "Example2": "I ran into an old flame at the reunion.",
         "origin": "From the 19th century, 'flame' symbolizing passion in love."
     },
@@ -2737,8 +2737,8 @@
     },
     {
         "id": 578,
-        "idiom": "A load off (someone\u00e2\u20ac\u2122s) mind",
-        "meaning": "Something that\u00e2\u20ac\u2122s been bothering you is finally taken care of.",
+        "idiom": "A load off (someone's) mind",
+        "meaning": "Something that's been bothering you is finally taken care of.",
         "use-case": "Relief after resolving an issue.",
         "Example1": "Can you do me a favor and pay my share of the rent this month? That would really be a load off my mind.",
         "Example2": "Finishing the project was a load off my mind.",
@@ -2758,13 +2758,13 @@
         "idiom": "Beat the odds",
         "meaning": "Succeed at something in an unlikely way.",
         "use-case": "Overcoming low chances.",
-        "Example1": "With such low grades in the first three years of college, I didn\u00e2\u20ac\u2122t think I was going to be able to graduate. But somehow, I beat the odds.",
+        "Example1": "With such low grades in the first three years of college, I didn't think I was going to be able to graduate. But somehow, I beat the odds.",
         "Example2": "She beat the odds and won the lottery.",
         "origin": "From gambling, where odds are against winning."
     },
     {
         "id": 581,
-        "idiom": "Be on board (with\u00e2\u20ac\u00a6)",
+        "idiom": "Be on board (with)",
         "meaning": "Willing to go along with it, or to be enthusiastic about it.",
         "use-case": "Agreeing to a plan.",
         "Example1": "I thought we could start our own clothing store on Etsy. Are you on board?",
@@ -2776,7 +2776,7 @@
         "idiom": "Bring (something) up",
         "meaning": "Introduce that subject.",
         "use-case": "Raising a topic in conversation.",
-        "Example1": "I was going to ask him to pay me back, but he was in a really bad mood. So I didn\u00e2\u20ac\u2122t bring it up.",
+        "Example1": "I was going to ask him to pay me back, but he was in a really bad mood. So I didn't bring it up.",
         "Example2": "Don't bring up politics at dinner.",
         "origin": "From the 19th century, meaning to raise or introduce."
     },
@@ -2794,14 +2794,14 @@
         "idiom": "Call the shots",
         "meaning": "Be the boss or leader, and tell people what to do.",
         "use-case": "Being in charge.",
-        "Example1": "Now that I\u00e2\u20ac\u2122m the one calling the shots, things are going to be a lot different around here.",
+        "Example1": "Now that I'm the one calling the shots, things are going to be a lot different around here.",
         "Example2": "She calls the shots in the company.",
         "origin": "From billiards or shooting, where one directs the shots."
     },
     {
         "id": 585,
         "idiom": "Close call",
-        "meaning": "Something bad almost happens to you but then it doesn\u00e2\u20ac\u2122t.",
+        "meaning": "Something bad almost happens to you but then it doesn't.",
         "use-case": "Narrow escape.",
         "Example1": "That car just almost hit us! What a close call!",
         "Example2": "It was a close call, but we made the flight.",
@@ -2812,16 +2812,16 @@
         "idiom": "Crush (it/something)",
         "meaning": "Do a really good job on it.",
         "use-case": "Performing excellently.",
-        "Example1": "Don\u00e2\u20ac\u2122t be nervous about your job interview. I\u00e2\u20ac\u2122m sure you\u00e2\u20ac\u2122re going to crush it.",
+        "Example1": "Don't be nervous about your job interview. I'm sure you're going to crush it.",
         "Example2": "You crushed that performance!",
         "origin": "Modern slang from the 21st century, meaning to dominate or succeed overwhelmingly."
     },
     {
         "id": 587,
         "idiom": "Cut it out",
-        "meaning": "Tell someone to stop something they\u00e2\u20ac\u2122re doing or saying.",
+        "meaning": "Tell someone to stop something they're doing or saying.",
         "use-case": "Stopping annoying behavior.",
-        "Example1": "Hey, cut it out! You\u00e2\u20ac\u2122re supposed to be on my side.",
+        "Example1": "Hey, cut it out! You're supposed to be on my side.",
         "Example2": "Cut it out with the noise!",
         "origin": "From the 19th century, like cutting something from a list or stopping."
     },
@@ -2830,7 +2830,7 @@
         "idiom": "Cut out for",
         "meaning": "Be the right person for a career, job, or activity.",
         "use-case": "Suited for something.",
-        "Example1": "I\u00e2\u20ac\u2122m impressed that you solved our tax issues so quickly. You\u00e2\u20ac\u2122re really cut out for accounting.",
+        "Example1": "I'm impressed that you solved our tax issues so quickly. You're really cut out for accounting.",
         "Example2": "He's not cut out for manual labor.",
         "origin": "From tailoring, where fabric is cut to fit a purpose."
     },
@@ -2839,7 +2839,7 @@
         "idiom": "Cut (someone) off",
         "meaning": "Interrupt someone in conversation or pull in front of them in traffic without signaling.",
         "use-case": "Interrupting or in driving.",
-        "Example1": "Did you see that guy cut me off? He\u00e2\u20ac\u2122s lucky I didn\u00e2\u20ac\u2122t run right into him!",
+        "Example1": "Did you see that guy cut me off? He's lucky I didn't run right into him!",
         "Example2": "She cut me off mid-sentence.",
         "origin": "From driving or conversation, meaning to abruptly stop or intercept."
     },
@@ -2848,16 +2848,16 @@
         "idiom": "Cut (someone) some slack",
         "meaning": "Not judging or criticizing them too much.",
         "use-case": "Being lenient.",
-        "Example1": "Look, I need you to cut me some slack right now. I\u00e2\u20ac\u2122m stressed out about my divorce.",
+        "Example1": "Look, I need you to cut me some slack right now. I'm stressed out about my divorce.",
         "Example2": "Cut him some slack; he's new here.",
         "origin": "From sailing, where slack in ropes allows flexibility."
     },
     {
         "id": 591,
-        "idiom": "Doesn\u00e2\u20ac\u2122t hold water",
-        "meaning": "An idea or argument doesn\u00e2\u20ac\u2122t make sense.",
+        "idiom": "Doesn't hold water",
+        "meaning": "An idea or argument doesn't make sense.",
         "use-case": "Dismissing a flawed logic.",
-        "Example1": "I\u00e2\u20ac\u2122m sorry, but your claim just doesn\u00e2\u20ac\u2122t hold water. You don\u00e2\u20ac\u2122t even give any evidence to back it up.",
+        "Example1": "I'm sorry, but your claim just doesn't hold water. You don't even give any evidence to back it up.",
         "Example2": "His excuse doesn't hold water.",
         "origin": "From the 17th century, like a container that can't hold water is useless."
     },
@@ -2875,7 +2875,7 @@
         "idiom": "Feel (something) out",
         "meaning": "Try to get a better sense of a situation, place, or person.",
         "use-case": "Assessing a new environment.",
-        "Example1": "It\u00e2\u20ac\u2122s okay. The people there seem kind of weird, but I\u00e2\u20ac\u2122m still feeling things out.",
+        "Example1": "It's okay. The people there seem kind of weird, but I'm still feeling things out.",
         "Example2": "Let me feel out the situation first.",
         "origin": "From the 20th century, like physically feeling to understand."
     },
@@ -3020,7 +3020,7 @@
         "meaning": "The person mentioned appears.",
         "use-case": "When someone shows up after being talked about.",
         "Example1": "Speak of the devil, here comes John.",
-        "Example2": "We were just talking about you\u00e2\u20ac\u201dspeak of the devil.",
+        "Example2": "We were just talking about you - speak of the devil.",
         "origin": "From superstition that mentioning the devil summons him, shortened from longer phrases."
     },
     {
@@ -3191,7 +3191,7 @@
         "meaning": "Similar to one's parent.",
         "use-case": "Resembling family.",
         "Example1": "He's a chip off the old block.",
-        "Example2": "Like father, like son\u00e2\u20ac\u201da chip off the old block.",
+        "Example2": "Like father, like son - chip off the old block.",
         "origin": "From carving, where a chip resembles the block."
     },
     {
@@ -3290,7 +3290,7 @@
         "meaning": "Something worthless or uninteresting.",
         "use-case": "This phrase describes trivial matters, like dismissing outdated advice that no longer applies to modern life.",
         "Example1": "His suggestions on using typewriters for reports are for the birds in this digital age where everything is done on computers.",
-        "Example2": "The movie's plot was so predictable and clich\u00c3\u00a9 that the entire story felt for the birds, not worth the ticket price.",
+        "Example2": "The movie's plot was so predictable and clich that the entire story felt for the birds, not worth the ticket price.",
         "origin": "From mid-20th-century American military slang, referring to horse manure used as bird food, implying something insignificant."
     },
     {
@@ -3316,7 +3316,7 @@
         "idiom": "Give them an inch and they'll take a mile",
         "meaning": "If you concede a little, they will demand much more.",
         "use-case": "This warns against small concessions leading to larger demands, such as in negotiations with demanding children.",
-        "Example1": "I let my son stay up late once, and now he wants to every night\u00e2\u20ac\u201dgive them an inch and they'll take a mile.",
+        "Example1": "I let my son stay up late once, and now he wants to every night; give them an inch and they'll take a mile.",
         "Example2": "The client asked for one revision, but after agreeing, they demanded a complete overhaul; give them an inch and they'll take a mile.",
         "origin": "A variation of a 16th-century proverb about giving an ell (a unit of measure) and taking more, evolving to inch and mile."
     },
@@ -3569,7 +3569,7 @@
         "meaning": "To gain wisdom from experience.",
         "use-case": "After mistakes, acknowledging growth.",
         "Example1": "I trusted the wrong person again, but live and learn; I'll be more cautious next time.",
-        "Example2": "The failed experiment taught us a lot\u00e2\u20ac\u201dlive and learn in the world of science.",
+        "Example2": "The failed experiment taught us a lot; live and learn in the world of science.",
         "origin": "From the 16th century proverb emphasizing experiential learning."
     },
     {
@@ -3632,7 +3632,7 @@
         "meaning": "No chance or refusal.",
         "use-case": "Denying a request.",
         "Example1": "I asked for an extension on the deadline, but no dice; it has to be submitted today.",
-        "Example2": "Trying to negotiate a lower price, but no dice\u00e2\u20ac\u201dthe seller wouldn't budge.",
+        "Example2": "Trying to negotiate a lower price, but no dice; the seller wouldn't budge.",
         "origin": "From 20th-century gambling, where no dice means invalid roll."
     },
     {
@@ -4054,7 +4054,7 @@
         "idiom": "When in Rome, do as the Romans do",
         "meaning": "Follow local customs.",
         "use-case": "Adapting to new places.",
-        "Example1": "When in Rome, do as the Romans do\u00e2\u20ac\u201deat pasta!",
+        "Example1": "When in Rome, do as the Romans do. Eat pasta!",
         "Example2": "In Japan, when in Rome, remove your shoes indoors.",
         "origin": "From St. Ambrose's advice in 4th century."
     },

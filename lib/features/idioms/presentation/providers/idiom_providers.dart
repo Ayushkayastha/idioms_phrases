@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/idiom.dart';
 import '../../data/repositories/idiom_repository_impl.dart';
@@ -14,11 +15,17 @@ IdiomRepositoryImpl idiomRepository(Ref ref) {
 class IdiomsNotifier extends _$IdiomsNotifier {
   @override
   Future<List<Idiom>> build() async {
-    return ref.read(idiomRepositoryProvider).getIdioms();
+    // Fetch idioms from repository
+    final idioms = await ref.read(idiomRepositoryProvider).getIdioms();
+
+    // 🔀 Shuffle idioms randomly each time app starts
+    final random = Random();
+    idioms.shuffle(random);
+
+    return idioms;
   }
 
   Future<void> toggleFavorite(Idiom idiom) async {
-    // Get current state
     final currentState = state;
     if (currentState is! AsyncData<List<Idiom>>) return;
 
@@ -36,14 +43,13 @@ class IdiomsNotifier extends _$IdiomsNotifier {
             origin: i.origin,
             isFavorite: !i.isFavorite,
           )
-        else i
+        else
+          i
     ]);
 
     try {
-      // Persist to storage
       await ref.read(idiomRepositoryProvider).toggleFavorite(idiom);
     } catch (e) {
-      // Revert on error
       state = currentState;
       rethrow;
     }

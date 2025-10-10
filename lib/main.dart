@@ -40,7 +40,21 @@ class MainPage extends ConsumerWidget {
     ];
 
     return Scaffold(
-      body: pages[currentIndex],
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 400),
+        transitionBuilder: (child, animation) {
+          return FadeTransition(opacity: animation, child: child);
+        },
+        child: pages[currentIndex], // This will trigger fade when index changes
+        layoutBuilder: (currentChild, previousChildren) {
+          return Stack(
+            children: [
+              ...previousChildren,
+              if (currentChild != null) currentChild,
+            ],
+          );
+        },
+      ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,
@@ -52,7 +66,7 @@ class MainPage extends ConsumerWidget {
             BoxShadow(
               color: Colors.black.withOpacity(0.05),
               blurRadius: 10,
-              offset: const Offset(0, -2), // shadow upwards
+              offset: const Offset(0, -2),
             ),
           ],
         ),
@@ -67,7 +81,7 @@ class MainPage extends ConsumerWidget {
             backgroundColor: Colors.white,
             elevation: 0,
             type: BottomNavigationBarType.fixed,
-            selectedItemColor: Colors.green, // green highlight
+            selectedItemColor: Colors.green,
             unselectedItemColor: Colors.grey.shade600,
             selectedLabelStyle: const TextStyle(
               fontWeight: FontWeight.w600,
@@ -93,6 +107,7 @@ class MainPage extends ConsumerWidget {
         ),
       ),
     );
+
   }
 }
 

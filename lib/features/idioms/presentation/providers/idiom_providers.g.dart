@@ -80,7 +80,7 @@ final class IdiomsNotifierProvider
   IdiomsNotifier create() => IdiomsNotifier();
 }
 
-String _$idiomsNotifierHash() => r'fba91c0a1c8e52d1bc5f77d8b11e6e0546e9234a';
+String _$idiomsNotifierHash() => r'5adb4824bdeb62cd73520d88eabdaa6460b62db7';
 
 abstract class _$IdiomsNotifier extends $AsyncNotifier<List<Idiom>> {
   FutureOr<List<Idiom>> build();

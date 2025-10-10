@@ -149,8 +149,17 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                       final nextId = idioms[nextIndex].id;
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => IdiomDetailPage(idiomId: nextId),
+                        PageRouteBuilder(
+                          pageBuilder: (context, animation, secondaryAnimation) =>
+                              IdiomDetailPage(idiomId: nextId),
+                          transitionsBuilder:
+                              (context, animation, secondaryAnimation, child) {
+                            return FadeTransition(
+                              opacity: animation,
+                              child: child,
+                            );
+                          },
+                          transitionDuration: const Duration(milliseconds: 400), // adjust duration
                         ),
                       );
                     },
@@ -162,6 +171,7 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                     icon: const Icon(Icons.arrow_forward, color: Colors.white),
                     label: const Text("Next Idiom", style: TextStyle(color: Colors.white)),
                   ),
+
                 ),
               ),
             ),

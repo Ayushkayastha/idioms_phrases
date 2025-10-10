@@ -1,106 +1,212 @@
-// lib/features/idioms/presentation/pages/home_page.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 import '../providers/idiom_providers.dart';
-import '../widget/idiom_card.dart';
+import 'idiom_detail_page.dart';
 
-// Provider to hold search text
-final searchQueryProvider = StateProvider<String>((ref) => "");
-
-class HomePage extends ConsumerWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends ConsumerState<HomePage> {
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(viewportFraction: 0.9);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final idiomsAsync = ref.watch(idiomsProvider);
-    final searchQuery = ref.watch(searchQueryProvider);
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF9FAFB),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Title
-              const Center(
-                child: Text(
-                  "Idioms",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black,
+        child: idiomsAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text("Error: $e")),
+          data: (idioms) {
+            if (idioms.isEmpty) {
+              return const Center(child: Text("No idioms found"));
+            }
+
+            return Column(
+              children: [
+                const SizedBox(height: 20),
+
+                // 🔹 Header
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        "Idiom of the Day",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 22,
+                          color: Color(0xFF1A1C2B),
+                        ),
+                      ),
+
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(height: 16),
+                const SizedBox(height: 30),
 
-              // Search Bar
-              TextField(
-                onChanged: (value) =>
-                ref.read(searchQueryProvider.notifier).state = value,
-                decoration: InputDecoration(
-                  hintText: "Search idioms...",
-                  prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                  filled: true,
-                  fillColor: const Color(0xFFF7F7F7),
-                  contentPadding: const EdgeInsets.symmetric(
-                      vertical: 0, horizontal: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
+                // 🔹 PageView with arc-style animation
+                Expanded(
+                  child: PageView.builder(
+                    controller: _pageController,
+                    itemCount: idioms.length,
+                    itemBuilder: (context, index) {
+                      final idiom = idioms[index];
 
+                      return AnimatedBuilder(
+                        animation: _pageController,
+                        builder: (context, child) {
+                          double value = 0.0;
+                          if (_pageController.position.haveDimensions) {
+                            value = index - _pageController.page!;
+                            value = (value * 0.04).clamp(-1, 1);
+                          }
 
+                          // Apply rotation + slight translation
+                          return Transform(
+                            transform: Matrix4.identity()
+                              ..setEntry(3, 2, 0.001)
+                              ..rotateZ(value)
+                              ..translate(value * -50),
+                            alignment: Alignment.center,
+                            child: child,
+                          );
+                        },
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder: (context, animation, secondaryAnimation) =>
+                                    IdiomDetailPage(idiomId: idiom.id),
+                                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                                  return FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  );
+                                },
+                                transitionDuration: const Duration(milliseconds: 400),
+                              ),
+                            );
+                          },
 
-              // Idiom List
-              Expanded(
-                child: idiomsAsync.when(
-                  data: (idioms) {
-                    // Filter idioms based on search query
-                    final filtered = idioms.where((i) {
-                      final q = searchQuery.toLowerCase();
-                      return i.idiom.toLowerCase().contains(q) ||
-                          i.meaning.toLowerCase().contains(q);
-                    }).toList();
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 24.0),
+                            child: Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFECFAF0),
+                                borderRadius: BorderRadius.circular(28),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.08),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 5),
+                                  ),
+                                ],
+                              ),
+                              child: Stack(
+                                children: [
+                                  // 🔹 Bookmark button
+                                  Positioned(
+                                    top: 20,
+                                    right: 20,
+                                    child: Container(
+                                      width: 46,
+                                      height: 46,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Colors.white,
+                                      ),
+                                      child: IconButton(
+                                        iconSize: 26,
+                                        icon: Icon(
+                                          idiom.isFavorite
+                                              ? Icons.bookmark
+                                              : Icons.bookmark_border,
+                                          color: Colors.green,
+                                        ),
+                                        onPressed: () {
+                                          ref
+                                              .read(idiomsProvider.notifier)
+                                              .toggleFavorite(idiom);
+                                        },
+                                      ),
+                                    ),
+                                  ),
 
-                    if (filtered.isEmpty) {
-                      return const Center(
-                        child: Text(
-                          "No idioms found",
-                          style: TextStyle(color: Colors.grey),
+                                  // 🔹 Card Content
+                                  Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 28),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            idiom.idiom,
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 28,
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.green,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Text(
+                                            idiom.meaning,
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                              color: Colors.black54,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 80),
+                                          const Text(
+                                            "Swipe for next idiom",
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                       );
-                    }
-
-                    return ListView.builder(
-                      itemCount: filtered.length,
-                      itemBuilder: (context, index) {
-                        final idiom = filtered[index];
-                        return IdiomCard(
-                          idiom: idiom,
-                          onFavoriteToggle: () => ref
-                              .read(idiomsProvider.notifier)
-                              .toggleFavorite(idiom),
-                        );
-                      },
-                    );
-                  },
-                  loading: () =>
-                  const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(child: Text("Error: $e")),
+                    },
+                  ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
-
 }
