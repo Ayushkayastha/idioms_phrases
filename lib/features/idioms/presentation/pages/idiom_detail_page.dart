@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:screenshot/screenshot.dart';
+import 'package:idioms_phrases/core/ads/ad_services.dart'; // <-- added
 import '../providers/idiom_providers.dart';
 
 class IdiomDetailPage extends ConsumerStatefulWidget {
@@ -17,12 +18,22 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
   final ScreenshotController screenshotController = ScreenshotController();
   bool _isSaving = false;
 
+  // Static counter so it persists across page replacements
+  static int _nextButtonPressCount = 0;
+  static const int _interstitialThreshold = 5;
+
   @override
   Widget build(BuildContext context) {
     final idiomsAsync = ref.watch(idiomsProvider);
 
     return idiomsAsync.when(
-      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () =>  Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        bottomNavigationBar:Container(
+            color: Colors.greenAccent.withOpacity(0.2),
+            child: AdService.bannerAdWidget()
+        ),
+      ),
       error: (e, _) => Scaffold(body: Center(child: Text('Error: $e'))),
       data: (idioms) {
         final idiomIndex = idioms.indexWhere((i) => i.id == widget.idiomId);
@@ -61,7 +72,7 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                           const SizedBox(width: 12),
                           _circularIconButton(
                             icon: Icons.download,
-                            onPressed: _isSaving ? null : () => _saveScreenshot(),
+                            onPressed: _isSaving ? null : () => _showDialog(),
                           ),
                         ],
                       ),
@@ -145,6 +156,16 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                     onPressed: _isSaving
                         ? null
                         : () {
+                      // increment static counter
+                      _nextButtonPressCount++;
+
+                      // if threshold reached, show interstitial and reset counter
+                      if (_nextButtonPressCount >= _interstitialThreshold) {
+                        AdService.showInterstitialAd();
+                        _nextButtonPressCount = 0;
+                      }
+
+                      // navigate to next idiom (replace current)
                       final nextIndex = (idiomIndex + 1) % idioms.length;
                       final nextId = idioms[nextIndex].id;
                       Navigator.pushReplacement(
@@ -159,7 +180,7 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                               child: child,
                             );
                           },
-                          transitionDuration: const Duration(milliseconds: 400), // adjust duration
+                          transitionDuration: const Duration(milliseconds: 400),
                         ),
                       );
                     },
@@ -171,7 +192,6 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
                     icon: const Icon(Icons.arrow_forward, color: Colors.white),
                     label: const Text("Next Idiom", style: TextStyle(color: Colors.white)),
                   ),
-
                 ),
               ),
             ),
@@ -190,6 +210,71 @@ class _IdiomDetailPageState extends ConsumerState<IdiomDetailPage> {
     );
   }
 
+  Future<void> _showDialog() async {
+    // Step 1: Ask user permission
+    bool? userAgreed = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          "Watch Ad to Download",
+          style: TextStyle(
+            color: Colors.green,
+            fontWeight: FontWeight.bold,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        content: const Text(
+          "To download this idiom screenshot, you must watch a short ad. Do you want to continue?",
+          style: TextStyle(color: Colors.black87),
+          textAlign: TextAlign.center,
+        ),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            ),
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text(
+              "No",
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              backgroundColor: Colors.green,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+            ),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text(
+              "Yes",
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    // Step 2: Exit if user clicked No or dismissed dialog
+    if (userAgreed != true) return;
+
+    // Step 3: Show rewarded ad and wait until user earns reward
+     await AdService.showRewardedAd(context);
+     await _saveScreenshot();
+
+
+
+  }
   Future<void> _saveScreenshot() async {
     // Show loader overlay
     showDialog(

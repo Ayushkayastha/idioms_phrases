@@ -14,6 +14,10 @@ class HomePage extends ConsumerStatefulWidget {
 class _HomePageState extends ConsumerState<HomePage> {
   late final PageController _pageController;
 
+  // swipe counter and threshold
+  int _swipeCount = 0;
+  static const int _swipeThreshold = 5;
+
   @override
   void initState() {
     super.initState();
@@ -24,6 +28,22 @@ class _HomePageState extends ConsumerState<HomePage> {
   void dispose() {
     _pageController.dispose();
     super.dispose();
+  }
+
+  void _onPageChanged(int pageIndex) {
+    // increment swipe counter each time page changes
+    _swipeCount++;
+
+    if (_swipeCount >= _swipeThreshold) {
+      // show interstitial (AdService handles queueing/loading)
+      AdService.showInterstitialAd();
+
+      // reset counter so next interstitial shows after another N swipes
+      _swipeCount = 0;
+    }
+
+    // optional: debug print
+    // debugPrint('Page changed to $pageIndex — swipeCount: $_swipeCount');
   }
 
   @override
@@ -59,7 +79,6 @@ class _HomePageState extends ConsumerState<HomePage> {
                           color: Color(0xFF1A1C2B),
                         ),
                       ),
-
                     ],
                   ),
                 ),
@@ -70,6 +89,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   child: PageView.builder(
                     controller: _pageController,
                     itemCount: idioms.length,
+                    onPageChanged: _onPageChanged, // <-- count swipes here
                     itemBuilder: (context, index) {
                       final idiom = idioms[index];
 
@@ -109,7 +129,6 @@ class _HomePageState extends ConsumerState<HomePage> {
                               ),
                             );
                           },
-
                           child: Padding(
                             padding: const EdgeInsets.only(bottom: 24.0),
                             child: Container(
@@ -141,15 +160,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                                       child: IconButton(
                                         iconSize: 26,
                                         icon: Icon(
-                                          idiom.isFavorite
-                                              ? Icons.bookmark
-                                              : Icons.bookmark_border,
+                                          idiom.isFavorite ? Icons.bookmark : Icons.bookmark_border,
                                           color: Colors.green,
                                         ),
                                         onPressed: () {
-                                          ref
-                                              .read(idiomsProvider.notifier)
-                                              .toggleFavorite(idiom);
+                                          ref.read(idiomsProvider.notifier).toggleFavorite(idiom);
                                         },
                                       ),
                                     ),
@@ -158,11 +173,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   // 🔹 Card Content
                                   Center(
                                     child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 28),
+                                      padding: const EdgeInsets.symmetric(horizontal: 28),
                                       child: Column(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
                                         children: [
                                           Text(
                                             idiom.idiom,
@@ -208,11 +221,10 @@ class _HomePageState extends ConsumerState<HomePage> {
           },
         ),
       ),
-      bottomNavigationBar:Container(
-          color: Colors.greenAccent.withOpacity(0.2),
-          child: AdService.bannerAdWidget()
+      bottomNavigationBar: Container(
+        color: Colors.greenAccent.withOpacity(0.2),
+        child: AdService.bannerAdWidget(),
       ),
-
     );
   }
 }

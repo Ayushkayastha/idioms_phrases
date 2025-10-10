@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:idioms_phrases/core/ads/ad_services.dart'; // <-- added
 import '../../domain/entities/idiom.dart';
 import '../pages/idiom_detail_page.dart';
 
@@ -20,6 +21,7 @@ class IdiomCard extends ConsumerWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
+          AdService.showInterstitialAd();
           Navigator.push(
             context,
             PageRouteBuilder(
@@ -34,7 +36,6 @@ class IdiomCard extends ConsumerWidget {
               transitionDuration: const Duration(milliseconds: 400),
             ),
           );
-
         },
         child: Container(
           decoration: BoxDecoration(
@@ -62,7 +63,7 @@ class IdiomCard extends ConsumerWidget {
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 18,
-                        color: Colors.green, // nice green shade
+                        color: Colors.green,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -70,7 +71,7 @@ class IdiomCard extends ConsumerWidget {
                       '"${idiom.meaning}"',
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF6C757D), // soft grey
+                        color: Color(0xFF6C757D),
                       ),
                     ),
                   ],
@@ -81,11 +82,11 @@ class IdiomCard extends ConsumerWidget {
               IconButton(
                 icon: Icon(
                   idiom.isFavorite ? Icons.bookmark : Icons.bookmark_border,
-                  color: idiom.isFavorite
-                      ?  Colors.green
-                      : Colors.grey.shade600,
+                  color: idiom.isFavorite ? Colors.green : Colors.grey.shade600,
                 ),
-                onPressed: onFavoriteToggle,
+                onPressed: () {
+                  onFavoriteToggle();
+                },
               ),
             ],
           ),
